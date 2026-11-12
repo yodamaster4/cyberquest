@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10191a">
+  <meta name="description" content="A private Security+ SY0-701 study app with browser labs, diagnostics and timed exams.">
+  <title>CyberQuest • Security+ study</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail" aria-label="CyberQuest">
+      <a class="brand" href="#dashboard" data-page="dashboard"><span class="brand-icon" aria-hidden="true">C</span><span>CyberQuest<small>SECURITY+ STUDY</small></span></a>
+      <nav id="nav" aria-label="Study areas">
+        <button data-page="dashboard"><span aria-hidden="true">▦</span>Dashboard</button>
+        <button data-page="practice"><span aria-hidden="true">▤</span>Practice</button>
+        <button data-page="labs"><span aria-hidden="true">⌘</span>Labs</button>
+        <button data-page="assess"><span aria-hidden="true">◷</span>Assess</button>
+      </nav>
+      <div class="rail-foot">
+        <button data-page="progress"><span aria-hidden="true">◫</span>Progress</button>
+        <div class="rail-note">CompTIA Security+<br><strong>SY0-701</strong></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span class="top-title">STUDY WORKSPACE <span aria-hidden="true">/</span> <strong id="location">DASHBOARD</strong></span>
+        <span id="offline-status" class="connection" role="status">Preparing offline access…</span>
+      </header>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <main id="main" tabindex="-1"><p>Loading CyberQuest…</p></main>
+      <noscript><p class="notice">Enable JavaScript to use CyberQuest.</p></noscript>
+    </div>
+  </div>
+  <dialog id="confirmation" aria-labelledby="confirmation-title">
+    <form method="dialog">
+      <h2 id="confirmation-title"></h2>
+      <p id="confirmation-message"></p>
+      <div class="actions">
+        <button type="submit" class="btn" value="cancel" autofocus>Cancel</button>
+        <button type="submit" class="btn primary" value="continue" id="confirmation-action"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

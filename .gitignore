@@ -1,0 +1,10 @@
+*.tar
+*.tar.gz
+*.log
+.DS_Store
+
+.env
+.env.*
+!.env.example
+cyberquest-*-progress.json
+cyberquest-academy-progress.json
