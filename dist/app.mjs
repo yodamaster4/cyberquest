@@ -1,4 +1,5 @@
 import { exam, diagnostic, objectives, practice, questionById } from './content/catalog.mjs';
+import { mountLinuxAcademy } from './linux-academy.mjs';
 import { labs, timeline, responses, grants, newLab, grantKey, firewallRules, moveRule, gradeLab } from './labs.mjs';
 import { blankProgress, makeSession, recordAnswer, finishSession, examExpired, reviewIds, summarize, readProgress, storageKey } from './study.mjs';
 
@@ -6,7 +7,7 @@ const main = document.querySelector('#main');
 const notice = document.querySelector('#notice');
 const offlineStatus = document.querySelector('#offline-status');
 const confirmation = document.querySelector('#confirmation');
-const names = { dashboard: 'Dashboard', practice: 'Practice', labs: 'Labs', assess: 'Assess', progress: 'Progress' };
+const names = { dashboard: 'Dashboard', practice: 'Practice', labs: 'Labs', linux: 'Linux Academy', assess: 'Assess', progress: 'Progress' };
 const modeNames = { practice: 'Practice', diagnostic: 'Diagnostic', exam: 'Mixed exam' };
 const pageFromUrl = () => Object.hasOwn(names, location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard';
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -333,8 +334,9 @@ function render(focus = '') {
     else control.removeAttribute('aria-current');
   });
   const session = mode && progress.sessions[mode];
-  const views = { dashboard, practice: practiceView, labs: labList, assess: assessmentView, progress: progressView };
+  const views = { dashboard, practice: practiceView, labs: labList, linux: () => '<div id="linux-academy-root"></div>', assess: assessmentView, progress: progressView };
   main.innerHTML = session ? sessionView(session) : objectiveId ? lessonView() : labId ? labView() : views[page]();
+  if (page === 'linux' && !session && !objectiveId && !labId) mountLinuxAcademy(main.querySelector('#linux-academy-root'));
   if (focus) {
     main.querySelector(focus)?.focus({ preventScroll: true });
     if (focus === 'h1') scrollTo(0, 0);

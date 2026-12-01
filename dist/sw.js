@@ -1,6 +1,6 @@
-const cacheName = 'cyberquest-shell-2';
+const cacheName = 'cyberquest-shell-3';
 const assets = [
-  '/', '/style.css', '/app.mjs', '/study.mjs', '/labs.mjs',
+  '/', '/style.css', '/app.mjs', '/study.mjs', '/labs.mjs', '/linux-academy.mjs',
   '/content/catalog.mjs', '/content/objectives.mjs', '/content/bank.mjs', '/content/cases.mjs',
   '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch.png',
 ];
